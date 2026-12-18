@@ -5,7 +5,7 @@ Each subtask must leave the project runnable; verify with `godot --headless`.
 - [x] 1.1 Project scaffolding: create src/ + scenes/ folder tree, define input actions in project.godot (move_forward/back/left/right, jump, grab)
 - [x] 1.2 Floor: StaticBody3D + collision + mesh in scenes/levels/test_room.tscn
 - [x] 1.3 Walls: four walls with a doorway opening, blocking player and props
-- [ ] 1.4 Light: DirectionalLight3D + WorldEnvironment; set test_room as main scene, verify headless run
+- [x] 1.4 Light: DirectionalLight3D + WorldEnvironment; set test_room as main scene, verify headless run
 
 ## 2. Player capsule with movement and camera
 - [ ] 2.1 Player body: CharacterBody3D capsule (scenes/actors/player.tscn + src/actors/player.gd), gravity + floor detection, spawned in test room
