@@ -14,7 +14,7 @@ Each subtask must leave the project runnable; verify with `godot --headless`.
 - [x] 2.4 First-person camera: Camera3D at eye height on the capsule, mouse look (body yaw + clamped camera pitch), input capture
 
 ## 3. Physics props: ball, vase, box
-- [ ] 3.1 Ball: RigidBody3D sphere, bouncy physics material, @export mass/bounce, spawned in room
+- [x] 3.1 Ball: RigidBody3D sphere, bouncy physics material, @export mass/bounce, spawned in room
 - [ ] 3.2 Vase: RigidBody3D prop scene with a `broken` signal stub (no behavior yet)
 - [ ] 3.3 Box: RigidBody3D box, stackable friction, spawned in room
 - [ ] 3.4 Prop scatter: spawn all three in the test room, verify physics stability
