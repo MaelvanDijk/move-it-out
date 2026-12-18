@@ -1,0 +1,11 @@
+# Tasks (check off after commit)
+- [ ] 1. Test room scene with floor, walls, light
+- [ ] 2. Player capsule with movement and camera
+- [ ] 3. Physics props: ball, vase, box
+- [ ] 4. Grab/carry (wobbly joint)
+- [ ] 5. Vase breaks above impact threshold
+- [ ] 6. Money counter + damage penalty
+- [ ] 7. Van zone: score per loaded item, capacity
+- [ ] 8. Win/fail loop
+- [ ] 9. 2-player online (host + join on 127.0.0.1)
+- [ ] 10. Boxes, two-player heavy items
