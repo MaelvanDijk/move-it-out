@@ -10,7 +10,7 @@ Each subtask must leave the project runnable; verify with `godot --headless`.
 ## 2. Player capsule with movement and camera
 - [x] 2.1 Player body: CharacterBody3D capsule (scenes/actors/player.tscn + src/actors/player.gd), gravity + floor detection, spawned in test room
 - [x] 2.2 Movement: WASD via input map, camera-relative velocity, @export speed/accel
-- [ ] 2.3 Jump: impulse when grounded
+- [x] 2.3 Jump: impulse when grounded
 - [x] 2.4 First-person camera: Camera3D at eye height on the capsule, mouse look (body yaw + clamped camera pitch), input capture
 
 ## 3. Physics props: ball, vase, box
