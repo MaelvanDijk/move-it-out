@@ -21,9 +21,10 @@ Each subtask must leave the project runnable; verify with `godot --headless`.
 
 ## 4. Grab/carry (wobbly joint)
 - [x] 4.1 Look-at targeting: raycast/shape query from camera finds grabbable RigidBody3D, highlight it
-- [ ] 4.2 Grab: wobbly joint (DampedSpringJoint3D / Generic6DOFJoint3D) between a hand anchor and the prop, held with the grab action
-- [ ] 4.3 Drop/throw: release with impulse from hand velocity
-- [ ] 4.4 Tuning: joint stiffness/damping/max distance as @export, no self-grab, verify stable
+- [x] 4.2 Add reticle at the center of the screen to aid player in finding raycast target
+- [ ] 4.3 Grab: wobbly joint (DampedSpringJoint3D / Generic6DOFJoint3D) between a hand anchor and the prop, held with the grab action
+- [ ] 4.4 Drop/throw: release with impulse from hand velocity
+- [ ] 4.5 Tuning: joint stiffness/damping/max distance as @export, no self-grab, verify stable
 
 ## 5. Vase breaks above impact threshold
 - [ ] 5.1 Impact detection: monitor vase contacts/velocity, emit signal above threshold

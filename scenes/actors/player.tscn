@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://src/actors/player.gd" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/reticle.tscn" id="2_reticle"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 height = 1.8
@@ -25,3 +26,5 @@ surface_material_override/0 = SubResource("StandardMaterial3D_player")
 
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+
+[node name="Reticle" parent="." instance=ExtResource("2_reticle")]
