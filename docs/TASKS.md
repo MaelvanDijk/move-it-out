@@ -16,7 +16,7 @@ Each subtask must leave the project runnable; verify with `godot --headless`.
 ## 3. Physics props: ball, vase, box
 - [x] 3.1 Ball: RigidBody3D sphere, bouncy physics material, @export mass/bounce, spawned in room
 - [x] 3.2 Vase: RigidBody3D prop scene with a `broken` signal stub (no behavior yet)
-- [ ] 3.3 Box: RigidBody3D box, stackable friction, spawned in room
+- [x] 3.3 Box: RigidBody3D box, stackable friction, spawned in room
 - [ ] 3.4 Prop scatter: spawn all three in the test room, verify physics stability
 
 ## 4. Grab/carry (wobbly joint)
