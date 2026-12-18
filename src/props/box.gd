@@ -5,6 +5,7 @@ extends RigidBody3D
 @export var friction: float = 1.0
 
 func _ready() -> void:
+	add_to_group("grabbable")
 	var material := PhysicsMaterial.new()
 	material.friction = friction
 	physics_material_override = material

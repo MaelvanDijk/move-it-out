@@ -6,6 +6,7 @@ extends RigidBody3D
 @export var bounce: float = 0.8
 
 func _ready() -> void:
+	add_to_group("grabbable")
 	mass = mass_kg
 	var material := PhysicsMaterial.new()
 	material.bounce = bounce

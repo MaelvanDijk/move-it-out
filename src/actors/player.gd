@@ -7,13 +7,18 @@ extends CharacterBody3D
 @export var speed: float = 5.0
 @export var accel: float = 30.0
 @export var jump_velocity: float = 8.0
+@export var grab_range: float = 3.0
 
 var _pitch: float = 0.0
+var _target: RigidBody3D = null
+var _highlight_material: StandardMaterial3D
 
 @onready var _camera: Camera3D = $Camera3D
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_highlight_material = StandardMaterial3D.new()
+	_highlight_material.albedo_color = Color(0.35, 1.0, 0.45, 1.0)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
@@ -35,6 +40,7 @@ func _physics_process(delta: float) -> void:
 		velocity += Vector3.DOWN * gravity * delta
 	_update_horizontal_velocity(delta)
 	move_and_slide()
+	_update_target()
 
 func _update_horizontal_velocity(delta: float) -> void:
 	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -47,3 +53,34 @@ func _update_horizontal_velocity(delta: float) -> void:
 		target_velocity = wish_dir * speed
 	velocity.x = move_toward(velocity.x, target_velocity.x, accel * delta)
 	velocity.z = move_toward(velocity.z, target_velocity.z, accel * delta)
+
+func _update_target() -> void:
+	if _target != null and not is_instance_valid(_target):
+		_target = null
+	var new_target := _find_grab_target()
+	if new_target == _target:
+		return
+	_set_highlight(_target, false)
+	_target = new_target
+	_set_highlight(_target, true)
+
+func _find_grab_target() -> RigidBody3D:
+	# Ray from the camera along its forward axis (-Z), limited to grab_range.
+	# hit_from_inside defaults to false, so the ray starting inside the player
+	# capsule does not hit it; walls are filtered out by the type/group check.
+	var ray_from := _camera.global_position
+	var params := PhysicsRayQueryParameters3D.create(ray_from, ray_from - _camera.global_basis.z * grab_range)
+	var hit: Dictionary = _camera.get_world_3d().direct_space_state.intersect_ray(params)
+	if hit.is_empty():
+		return null
+	var collider: Object = hit.get("collider")
+	if collider is RigidBody3D and collider.is_in_group("grabbable"):
+		return collider
+	return null
+
+func _set_highlight(body: RigidBody3D, highlighted: bool) -> void:
+	if body == null:
+		return
+	for child in body.get_children():
+		if child is MeshInstance3D:
+			(child as MeshInstance3D).material_override = _highlight_material if highlighted else null

@@ -20,7 +20,7 @@ Each subtask must leave the project runnable; verify with `godot --headless`.
 - [x] 3.4 Prop scatter: spawn all three in the test room, verify physics stability
 
 ## 4. Grab/carry (wobbly joint)
-- [ ] 4.1 Look-at targeting: raycast/shape query from camera finds grabbable RigidBody3D, highlight it
+- [x] 4.1 Look-at targeting: raycast/shape query from camera finds grabbable RigidBody3D, highlight it
 - [ ] 4.2 Grab: wobbly joint (DampedSpringJoint3D / Generic6DOFJoint3D) between a hand anchor and the prop, held with the grab action
 - [ ] 4.3 Drop/throw: release with impulse from hand velocity
 - [ ] 4.4 Tuning: joint stiffness/damping/max distance as @export, no self-grab, verify stable
