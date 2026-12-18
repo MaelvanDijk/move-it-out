@@ -11,6 +11,10 @@ Design doc: docs/GDD.md. Task list: docs/TASKS.md.
 - Direct edits only. No wrapper files
 - Do not edit files outside the task scope. If unsure, ask.
 - Game should run after every task using godot --headless to verify
+- "Do not verify API facts empirically. Use the documented behavior."
+- "Do not search the filesystem."
+- "Do not create test or check scripts."
+- "If a fact is uncertain, pick the most likely option and continue. I will test."
 
 ## Style
 - Files/vars/functions: snake_case. Classes/nodes: PascalCase. Constants: UPPER_CASE.
