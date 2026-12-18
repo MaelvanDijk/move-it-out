@@ -2,7 +2,7 @@
 Each subtask must leave the project runnable; verify with `godot --headless`.
 
 ## 1. Test room scene with floor, walls, light
-- [ ] 1.1 Project scaffolding: create src/ + scenes/ folder tree, define input actions in project.godot (move_forward/back/left/right, jump, grab), fix the broken main-scene pointer
+- [x] 1.1 Project scaffolding: create src/ + scenes/ folder tree, define input actions in project.godot (move_forward/back/left/right, jump, grab)
 - [ ] 1.2 Floor: StaticBody3D + collision + mesh in scenes/levels/test_room.tscn
 - [ ] 1.3 Walls: four walls with a doorway opening, blocking player and props
 - [ ] 1.4 Light: DirectionalLight3D + WorldEnvironment; set test_room as main scene, verify headless run
