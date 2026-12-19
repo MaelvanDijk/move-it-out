@@ -30,7 +30,7 @@ Tasks marked [you] are tested by hand by me. Each task ends with "Done when".
 - [x] 4.5 Fix error on item grab: SCRIPT ERROR: Invalid call. Nonexistent function 'add_force' in base 'RigidBody3D (Box)'.
 - [x] 4.6 change hold to grab to toggle. player should only push the button once to grab and push it again to release
 - [x] 4.7 Throw: on release, apply an impulse from the anchor's recent velocity, clamped by @export max_throw_speed. Done when: moving the mouse then releasing throws the prop.
-- [ ] 4.8 Safety: no self-grab (cannot grab what you stand on), auto-drop beyond @export max_distance, held props use layer 4. Done when: standing on a box and grabbing it does not launch the player.
+- [x] 4.8 Safety: no self-grab (cannot grab what you stand on), auto-drop beyond @export max_distance, held props use layer 4. Done when: standing on a box and grabbing it does not launch the player.
 - [ ] 4.9 [you] Tuning: stiffness, damping, max_force feel right with ball, vase and box.
 
 ## 5. Vase breaks above impact threshold

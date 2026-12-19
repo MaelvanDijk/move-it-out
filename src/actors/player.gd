@@ -12,11 +12,21 @@ extends CharacterBody3D
 @export var grab_stiffness: float = 100.0
 @export var grab_damping: float = 8.0
 @export var grab_max_force: float = 300.0
+@export var max_distance: float = 3.0
 @export var max_throw_speed: float = 12.0
+
+# Physics layer 4 "Held" (bit value 8). While held, a prop is moved to this
+# layer with an empty mask so it collides with nothing: grabbing can never
+# launch the player or shove the world around.
+const HELD_LAYER: int = 8
+# Length of the downward ray used to reject props the player stands on.
+const SELF_GRAB_RAY_LENGTH: float = 2.5
 
 var _pitch: float = 0.0
 var _target: RigidBody3D = null
 var _held: RigidBody3D = null
+var _held_layer: int = 0
+var _held_mask: int = 0
 var _highlight_material: StandardMaterial3D
 var _anchor_velocity: Vector3 = Vector3.ZERO
 var _prev_anchor_position: Vector3 = Vector3.ZERO
@@ -91,9 +101,27 @@ func _toggle_grab() -> void:
 	# press drops it. The held prop is kept even when the crosshair looks away.
 	if _held != null and is_instance_valid(_held):
 		_throw(_held)
-		_held = null
+		_end_hold()
+	elif _target != null:
+		_begin_hold(_target)
 	else:
-		_held = _target
+		_held = null
+
+func _begin_hold(body: RigidBody3D) -> void:
+	# Take the prop off the physics layers while it is held (see HELD_LAYER);
+	# the original layer/mask are saved so they can be restored on release.
+	_held = body
+	_held_layer = body.collision_layer
+	_held_mask = body.collision_mask
+	body.collision_layer = HELD_LAYER
+	body.collision_mask = 0
+
+func _end_hold() -> void:
+	# Put the prop back on its own layers.
+	if _held != null and is_instance_valid(_held):
+		_held.collision_layer = _held_layer
+		_held.collision_mask = _held_mask
+	_held = null
 
 func _throw(body: RigidBody3D) -> void:
 	# Release throws the prop along the hand anchor's recent velocity,
@@ -117,6 +145,10 @@ func _apply_grab_force() -> void:
 		_held = null
 	if _held == null:
 		return
+	# Safety: the prop is dropped when it drifts beyond max_distance of the anchor.
+	if _hand_anchor.global_position.distance_to(_held.global_position) > max_distance:
+		_end_hold()
+		return
 	var force := (_hand_anchor.global_position - _held.global_position) * grab_stiffness - _held.linear_velocity * grab_damping
 	_held.apply_force(force.limit_length(grab_max_force))
 
@@ -132,8 +164,20 @@ func _find_grab_target() -> RigidBody3D:
 		return null
 	var collider: Object = hit.get("collider")
 	if collider is RigidBody3D and collider.is_in_group("grabbable"):
+		# No self-grab: a prop directly under the player cannot be grabbed.
+		if _is_standing_on(collider as RigidBody3D):
+			return null
 		return collider
 	return null
+
+func _is_standing_on(body: RigidBody3D) -> bool:
+	# Downward ray from the player origin, limited to the Props layer: if it
+	# hits the body, the player stands on it and grabbing it must not launch
+	# the player. Same query API as the targeting ray, so no new dependencies.
+	var params := PhysicsRayQueryParameters3D.create(global_position, global_position + Vector3.DOWN * SELF_GRAB_RAY_LENGTH)
+	params.collision_mask = 4 # Layer 3 "Props" only.
+	var hit: Dictionary = _camera.get_world_3d().direct_space_state.intersect_ray(params)
+	return hit.get("collider") == body
 
 func _set_highlight(body: RigidBody3D, highlighted: bool) -> void:
 	if body == null:
