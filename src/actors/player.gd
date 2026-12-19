@@ -75,6 +75,7 @@ func _find_grab_target() -> RigidBody3D:
 	# capsule does not hit it; walls are filtered out by the type/group check.
 	var ray_from := _camera.global_position
 	var params := PhysicsRayQueryParameters3D.create(ray_from, ray_from - _camera.global_basis.z * grab_range)
+	params.collision_mask = 4 # Layer 3 "Props" only; do not rely on the query default mask.
 	var hit: Dictionary = _camera.get_world_3d().direct_space_state.intersect_ray(params)
 	if hit.is_empty():
 		return null

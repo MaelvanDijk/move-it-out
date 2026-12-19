@@ -20,7 +20,7 @@ Tasks marked [you] are tested by hand by me. Each task ends with "Done when".
 - [x] 3.2 Vase: RigidBody3D with `broken` signal stub
 - [x] 3.3 Box: RigidBody3D, stackable friction
 - [x] 3.4 Prop scatter in test room
-- [ ] 3.5 Collision layers: name layers in project.godot (1 world, 2 player, 3 props, 4 held, 5 trigger). Set layer and mask on every existing scene. Done when: props collide with world and player, and the player collides with world and props.
+- [x] 3.5 Collision layers: name layers in project.godot (1 world, 2 player, 3 props, 4 held, 5 trigger). Set layer and mask on every existing scene. Done when: props collide with world and player, and the player collides with world and props.
 
 ## 4. Grab/carry (spring force, no joints)
 - [x] 4.1 Look-at targeting: raycast from camera finds grabbable RigidBody3D, highlight it

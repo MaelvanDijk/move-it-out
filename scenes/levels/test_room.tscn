@@ -46,6 +46,8 @@ sky = SubResource("Sky_sky")
 [node name="TestRoom" type="Node3D" unique_id=1089652782]
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=1067852302]
+collision_layer = 1
+collision_mask = 6
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1571808523]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
@@ -56,6 +58,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 mesh = SubResource("BoxMesh_floor")
 
 [node name="WallNorth" type="StaticBody3D" parent="." unique_id=283606316]
+collision_layer = 1
+collision_mask = 6
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 10)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WallNorth" unique_id=1354491809]
@@ -65,6 +69,8 @@ shape = SubResource("BoxShape_wall_long")
 mesh = SubResource("BoxMesh_wall_long")
 
 [node name="WallSouthLeft" type="StaticBody3D" parent="." unique_id=1471996026]
+collision_layer = 1
+collision_mask = 6
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2, -10)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WallSouthLeft" unique_id=820195892]
@@ -74,6 +80,8 @@ shape = SubResource("BoxShape_door_segment")
 mesh = SubResource("BoxMesh_door_segment")
 
 [node name="WallSouthRight" type="StaticBody3D" parent="." unique_id=1224874932]
+collision_layer = 1
+collision_mask = 6
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2, -10)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WallSouthRight" unique_id=970171967]
@@ -83,6 +91,8 @@ shape = SubResource("BoxShape_door_segment")
 mesh = SubResource("BoxMesh_door_segment")
 
 [node name="WallSouthLintel" type="StaticBody3D" parent="." unique_id=1495746397]
+collision_layer = 1
+collision_mask = 6
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -10)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WallSouthLintel" unique_id=1860014233]
@@ -92,6 +102,8 @@ shape = SubResource("BoxShape_lintel")
 mesh = SubResource("BoxMesh_lintel")
 
 [node name="WallWest" type="StaticBody3D" parent="." unique_id=2098600061]
+collision_layer = 1
+collision_mask = 6
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WallWest" unique_id=1934028709]
@@ -101,6 +113,8 @@ shape = SubResource("BoxShape_wall_side")
 mesh = SubResource("BoxMesh_wall_side")
 
 [node name="WallEast" type="StaticBody3D" parent="." unique_id=417304068]
+collision_layer = 1
+collision_mask = 6
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WallEast" unique_id=773081528]
