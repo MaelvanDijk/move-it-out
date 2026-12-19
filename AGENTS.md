@@ -3,18 +3,23 @@
 Design doc: docs/GDD.md. Task list: docs/TASKS.md.
 
 ## Hard rules
+### Code
 - Godot 4.7 API only. No Godot 3 syntax (no `yield`, `KinematicBody`, `onready var`).
-- GDScript only.
-- Static typing everywhere: variables, parameters, return types.
+- GDScript only. Static typing everywhere: variables, parameters, return types.
+
+### Scope
 - One small task at a time. Do only what the task says.
-- The project must open and run after every task.
-- Direct edits only. No wrapper files
 - Do not edit files outside the task scope. If unsure, ask.
-- Game should run after every task using godot --headless to verify
-- "Do not verify API facts empirically. Use the documented behavior."
-- "Do not search the filesystem."
-- "Do not create test or check scripts."
-- "If a fact is uncertain, pick the most likely option and continue. I will test."
+- The project must open and run after every task.
+
+### Verification
+- The only allowed command is `godot --headless --quit`, to check for load errors after each task.
+- Do not write or run any other scripts, in the project or in /tmp.
+- Do not search outside the project folder. No web search.
+
+### Uncertainty
+- If an API class or method name is unknown, stop and ask me. Do not guess or probe.
+- If a design choice is unclear, pick the simplest option and note it. I will test.
 
 ## Style
 - Files/vars/functions: snake_case. Classes/nodes: PascalCase. Constants: UPPER_CASE.

@@ -31,6 +31,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		_pitch = clampf(_pitch - motion.relative.y * mouse_sensitivity, -deg_to_rad(max_pitch_degrees), deg_to_rad(max_pitch_degrees))
 		_camera.rotation.x = _pitch
 
+func _notification(what: int) -> void:
+	# Free the mouse when the window loses focus (e.g. alt-tab).
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
 func _physics_process(delta: float) -> void:
 	# Jump impulse while grounded; move_and_slide() sets is_on_floor().
 	if Input.is_action_just_pressed("jump") and is_on_floor():
@@ -46,8 +51,8 @@ func _update_horizontal_velocity(delta: float) -> void:
 	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var target_velocity: Vector3 = Vector3.ZERO
 	if input_dir != Vector2.ZERO:
-		# Camera-relative movement: project the camera's right/forward axes onto the ground plane.
-		var wish_dir: Vector3 = _camera.global_basis * Vector3(input_dir.x, 0.0, input_dir.y)
+		# Body-relative movement: the body only yaws, so looking up/down never slows walking.
+		var wish_dir: Vector3 = global_basis * Vector3(input_dir.x, 0.0, input_dir.y)
 		wish_dir.y = 0.0
 		wish_dir = wish_dir.normalized()
 		target_velocity = wish_dir * speed
