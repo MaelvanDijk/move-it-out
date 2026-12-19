@@ -86,7 +86,7 @@ func _apply_grab_force() -> void:
 	if not Input.is_action_pressed("grab"):
 		return
 	var force := (_hand_anchor.global_position - _target.global_position) * grab_stiffness - _target.linear_velocity * grab_damping
-	_target.add_force(force.limit_length(grab_max_force))
+	_target.apply_force(force.limit_length(grab_max_force))
 
 func _find_grab_target() -> RigidBody3D:
 	# Ray from the camera along its forward axis (-Z), limited to grab_range.
