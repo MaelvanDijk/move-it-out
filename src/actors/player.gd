@@ -15,6 +15,7 @@ extends CharacterBody3D
 
 var _pitch: float = 0.0
 var _target: RigidBody3D = null
+var _held: RigidBody3D = null
 var _highlight_material: StandardMaterial3D
 
 @onready var _camera: Camera3D = $Camera3D
@@ -31,6 +32,8 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif event.is_action_pressed("grab"):
+		_toggle_grab()
 	elif event is InputEventMouseButton and event.pressed:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -78,15 +81,23 @@ func _update_target() -> void:
 	_target = new_target
 	_set_highlight(_target, true)
 
+func _toggle_grab() -> void:
+	# Toggle grab: one press picks up the prop under the crosshair, the next
+	# press drops it. The held prop is kept even when the crosshair looks away.
+	if _held != null and is_instance_valid(_held):
+		_held = null
+	else:
+		_held = _target
+
 func _apply_grab_force() -> void:
-	# Hold-to-carry: while `grab` is held and a target is in view, spring the prop
-	# toward the hand anchor. Releasing the action stops the force, so the prop drops.
-	if _target == null or not is_instance_valid(_target):
+	# Toggle-carry: while a prop is held, spring it toward the hand anchor.
+	# Pressing `grab` again drops it, so no force is applied afterwards.
+	if _held != null and not is_instance_valid(_held):
+		_held = null
+	if _held == null:
 		return
-	if not Input.is_action_pressed("grab"):
-		return
-	var force := (_hand_anchor.global_position - _target.global_position) * grab_stiffness - _target.linear_velocity * grab_damping
-	_target.apply_force(force.limit_length(grab_max_force))
+	var force := (_hand_anchor.global_position - _held.global_position) * grab_stiffness - _held.linear_velocity * grab_damping
+	_held.apply_force(force.limit_length(grab_max_force))
 
 func _find_grab_target() -> RigidBody3D:
 	# Ray from the camera along its forward axis (-Z), limited to grab_range.
