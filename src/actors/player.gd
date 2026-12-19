@@ -9,6 +9,9 @@ extends CharacterBody3D
 @export var jump_velocity: float = 8.0
 @export var grab_range: float = 3.0
 @export var hand_distance: float = 1.5
+@export var grab_stiffness: float = 100.0
+@export var grab_damping: float = 8.0
+@export var grab_max_force: float = 300.0
 
 var _pitch: float = 0.0
 var _target: RigidBody3D = null
@@ -51,6 +54,7 @@ func _physics_process(delta: float) -> void:
 	_update_horizontal_velocity(delta)
 	move_and_slide()
 	_update_target()
+	_apply_grab_force()
 
 func _update_horizontal_velocity(delta: float) -> void:
 	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -73,6 +77,16 @@ func _update_target() -> void:
 	_set_highlight(_target, false)
 	_target = new_target
 	_set_highlight(_target, true)
+
+func _apply_grab_force() -> void:
+	# Hold-to-carry: while `grab` is held and a target is in view, spring the prop
+	# toward the hand anchor. Releasing the action stops the force, so the prop drops.
+	if _target == null or not is_instance_valid(_target):
+		return
+	if not Input.is_action_pressed("grab"):
+		return
+	var force := (_hand_anchor.global_position - _target.global_position) * grab_stiffness - _target.linear_velocity * grab_damping
+	_target.add_force(force.limit_length(grab_max_force))
 
 func _find_grab_target() -> RigidBody3D:
 	# Ray from the camera along its forward axis (-Z), limited to grab_range.
