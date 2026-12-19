@@ -25,7 +25,7 @@ Tasks marked [you] are tested by hand by me. Each task ends with "Done when".
 ## 4. Grab/carry (spring force, no joints)
 - [x] 4.1 Look-at targeting: raycast from camera finds grabbable RigidBody3D, highlight it
 - [x] 4.2 Reticle at screen center
-- [ ] 4.3 Hand anchor: Marker3D child of the camera, 1.5 m ahead (@export distance). Done when: the anchor stays in front of the camera when looking around.
+- [x] 4.3 Hand anchor: Marker3D child of the camera, 1.5 m ahead (@export distance). Done when: the anchor stays in front of the camera when looking around.
 - [ ] 4.4 Grab: while `grab` is held and a target exists, apply spring force to the prop each physics frame: force = (anchor_pos - prop_pos) * stiffness - prop_velocity * damping, capped by @export max_force. Done when: the prop follows the anchor with a wobble, and releasing the action drops it.
 - [ ] 4.5 Throw: on release, apply an impulse from the anchor's recent velocity, clamped by @export max_throw_speed. Done when: moving the mouse then releasing throws the prop.
 - [ ] 4.6 Safety: no self-grab (cannot grab what you stand on), auto-drop beyond @export max_distance, held props use layer 4. Done when: standing on a box and grabbing it does not launch the player.
