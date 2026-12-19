@@ -29,4 +29,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_player")
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 
+[node name="HandAnchor" type="Marker3D" parent="Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
+
 [node name="Reticle" parent="." instance=ExtResource("2_reticle")]

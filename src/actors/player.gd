@@ -8,17 +8,22 @@ extends CharacterBody3D
 @export var accel: float = 30.0
 @export var jump_velocity: float = 8.0
 @export var grab_range: float = 3.0
+@export var hand_distance: float = 1.5
 
 var _pitch: float = 0.0
 var _target: RigidBody3D = null
 var _highlight_material: StandardMaterial3D
 
 @onready var _camera: Camera3D = $Camera3D
+@onready var _hand_anchor: Marker3D = $Camera3D/HandAnchor
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_highlight_material = StandardMaterial3D.new()
 	_highlight_material.albedo_color = Color(0.35, 1.0, 0.45, 1.0)
+	# The anchor is a child of the camera, so it inherits the camera's
+	# rotation and stays hand_distance meters in front of the view.
+	_hand_anchor.position = Vector3(0.0, 0.0, -hand_distance)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
