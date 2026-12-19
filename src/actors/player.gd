@@ -12,11 +12,15 @@ extends CharacterBody3D
 @export var grab_stiffness: float = 100.0
 @export var grab_damping: float = 8.0
 @export var grab_max_force: float = 300.0
+@export var max_throw_speed: float = 12.0
 
 var _pitch: float = 0.0
 var _target: RigidBody3D = null
 var _held: RigidBody3D = null
 var _highlight_material: StandardMaterial3D
+var _anchor_velocity: Vector3 = Vector3.ZERO
+var _prev_anchor_position: Vector3 = Vector3.ZERO
+var _anchor_tracked: bool = false
 
 @onready var _camera: Camera3D = $Camera3D
 @onready var _hand_anchor: Marker3D = $Camera3D/HandAnchor
@@ -58,6 +62,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_update_target()
 	_apply_grab_force()
+	_track_anchor_velocity(delta)
 
 func _update_horizontal_velocity(delta: float) -> void:
 	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -85,9 +90,25 @@ func _toggle_grab() -> void:
 	# Toggle grab: one press picks up the prop under the crosshair, the next
 	# press drops it. The held prop is kept even when the crosshair looks away.
 	if _held != null and is_instance_valid(_held):
+		_throw(_held)
 		_held = null
 	else:
 		_held = _target
+
+func _throw(body: RigidBody3D) -> void:
+	# Release throws the prop along the hand anchor's recent velocity,
+	# capped by max_throw_speed. Impulse = velocity change * mass.
+	var throw_velocity := _anchor_velocity.limit_length(max_throw_speed)
+	body.apply_impulse(throw_velocity * body.mass)
+
+func _track_anchor_velocity(delta: float) -> void:
+	# Remember how fast the hand anchor moves (mouse look + walking) so the
+	# release impulse uses the anchor's recent velocity.
+	var anchor_position := _hand_anchor.global_position
+	if _anchor_tracked and delta > 0.0:
+		_anchor_velocity = (anchor_position - _prev_anchor_position) / delta
+	_prev_anchor_position = anchor_position
+	_anchor_tracked = true
 
 func _apply_grab_force() -> void:
 	# Toggle-carry: while a prop is held, spring it toward the hand anchor.
